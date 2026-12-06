@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070914">
+<title>NEXORA AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#070914;--panel:rgba(18,22,43,.72);--line:rgba(148,151,255,.22);--violet:#8a5cff;--cyan:#43d9ff;--text:#f4f5ff;--muted:#9da5c2;--green:#4be0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 34%,#17163b 0,#090b1b 40%,#05060c 78%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(20px + env(safe-area-inset-bottom));}
+main{max-width:520px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 4px 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b5cff,#2bcfff);display:grid;place-items:center;font-size:22px;box-shadow:0 0 28px #6d51ff66}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small{color:var(--muted)}.online{font-size:12px;color:var(--green);border:1px solid #4be0a044;border-radius:99px;padding:7px 11px}
+.greeting{display:flex;justify-content:space-between;align-items:end;margin:20px 4px 22px}.greeting p{margin:0;color:var(--muted)}.greeting h2{margin:4px 0;font-size:29px}.clock{text-align:right;font-size:24px;font-weight:650}.clock small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);box-shadow:0 12px 36px #0005}
+.core{padding:24px 16px 18px;text-align:center;overflow:hidden;position:relative}.orb-wrap{height:230px;display:grid;place-items:center;position:relative}.orb{width:174px;height:174px;border-radius:50%;border:1px solid #a58aff;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#29205c 0,#11142d 55%,#090b18 72%);box-shadow:0 0 20px #7957ff88,inset 0 0 30px #6a4dff44;animation:pulse 3s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;inset:-13px;border:2px solid transparent;border-top-color:var(--cyan);border-bottom-color:var(--violet);animation:spin 5s linear infinite}.orb:after{inset:-25px;border-style:dashed;opacity:.55;animation:spin 12s linear infinite reverse}.orb span{font-size:54px;filter:drop-shadow(0 0 14px #8c75ff)}.orb.listening{box-shadow:0 0 45px #36d9ffbb,inset 0 0 45px #805dff77}.wave{position:absolute;left:0;right:0;top:50%;display:flex;justify-content:space-around;align-items:center;opacity:.7;pointer-events:none}.wave i{width:3px;height:var(--h);border-radius:9px;background:linear-gradient(var(--cyan),var(--violet));box-shadow:0 0 8px #6b65ff}.status{font-size:18px;margin:4px 0}.hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}.ctrl{border:1px solid var(--line);border-radius:16px;padding:12px 4px;background:#ffffff08;color:var(--text);font-size:12px}.ctrl b{display:block;font-size:21px;margin-bottom:5px}.ctrl:active,.app:active{transform:scale(.97)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.tile{padding:15px}.tile h3{font-size:14px;margin:0 0 12px}.metric{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:9px 0}.metric strong{color:var(--text);font-weight:550}.bar{height:5px;border-radius:9px;background:#ffffff18;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:9px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.app{padding:12px 3px;text-align:center;text-decoration:none;color:var(--text);font-size:11px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}.app span{display:block;font-size:22px;margin-bottom:5px}
+.chat{margin-top:14px;padding:12px;display:flex;gap:8px}.chat input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:14px}.send,.mic{border:0;border-radius:14px;background:linear-gradient(135deg,#875bff,#3dbeff);color:white;padding:11px 14px;font-weight:650}
+.note{color:var(--muted);font-size:11px;line-height:1.5;text-align:center;padding:16px 8px}.toast{color:#ffdc8a;font-size:12px;min-height:18px;margin-top:8px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.035);filter:brightness(1.18)}}
+@media(max-width:370px){.clock{font-size:20px}.orb{width:150px;height:150px}.orb-wrap{height:205px}.controls{gap:5px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>NEXORA AI</h1><small>PERSONAL AI INTERFACE</small></div></div><div class="online">● SYSTEM ONLINE</div></header>
+<section class="greeting"><div><p>Good to see you</p><h2>At your service.</h2><p>What shall we do today?</p></div><div class="clock"><span id="time">--:--</span><small id="date">Loading date…</small></div></section>
+<section class="panel core">
+ <div class="orb-wrap"><div class="wave" id="wave"></div><div class="orb" id="orb"><span>◉</span></div></div>
+ <div class="status" id="status">JARVIS STANDBY</div><p class="hint" id="hint">Tap the microphone and speak in Hindi or English</p>
+ <div class="controls">
+  <button class="ctrl" id="listen"><b>🎙</b>Listen</button><button class="ctrl" id="stop"><b>Ⅱ</b>Stop</button><button class="ctrl" id="speak"><b>🔊</b>Voice</button><button class="ctrl" id="lang"><b>हि/EN</b>Language</button>
+ </div><div class="toast" id="toast"></div>
+</section>
+<div class="grid">
+ <section class="panel tile"><h3>⌁ SYSTEM STATUS</h3><div class="metric"><span>Interface</span><strong>Ready</strong></div><div class="metric"><span>Voice engine</span><strong id="voiceState">Checking</strong></div><div class="metric"><span>Network</span><strong id="net">—</strong></div></section>
+ <section class="panel tile"><h3>◈ QUICK INFO</h3><div class="metric"><span>Weather</span><strong>Open live</strong></div><div class="metric"><span>Language</span><strong id="language">English</strong></div><div class="metric"><span>Mode</span><strong>Assistant</strong></div></section>
+</div>
+<section class="apps">
+ <a class="app" href="https://www.youtube.com/"><span>▶️</span>YouTube</a>
+ <a class="app" href="https://wa.me/"><span>💬</span>WhatsApp</a>
+ <a class="app" href="https://www.google.com/maps"><span>🗺️</span>Maps</a>
+ <a class="app" href="https://www.google.com/search?q=weather"><span>🌤️</span>Weather</a>
+</section>
+<section class="panel chat"><input id="text" placeholder="Type a command…"><button class="send" id="send">Send</button></section>
+<p class="note">Starter build · Voice recognition availability depends on your Android browser and language settings. This version uses built-in browser voice and demo commands; connected AI chat comes in the next stage.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let lang='en-IN',voiceOn=true,rec=null;
+const bars=Array.from({length:31},(_,i)=>`<i style="--h:${8+Math.abs(15-i)*2}px"></i>`).join('');$('wave').innerHTML=bars;
+function tick(){const d=new Date();$('time').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString([],{weekday:'short',day:'2-digit',month:'short',year:'numeric'});}
+tick();setInterval(tick,1000);$('net').textContent=navigator.onLine?'Connected':'Offline';
+$('voiceState').textContent=('webkitSpeechRecognition'in window||'SpeechRecognition'in window)?'Available':'Limited';
+function say(t){if(!voiceOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang;speechSynthesis.speak(u);}
+function reply(t){$('status').textContent='JARVIS RESPONSE';$('hint').textContent=t;say(t);}
+function handle(raw){let t=raw.toLowerCase().trim();$('hint').textContent='You: '+raw;
+ if(/time|समय|बजे/.test(t)){reply(lang==='en-IN'?'The time is '+new Date().toLocaleTimeString():'अभी समय है '+new Date().toLocaleTimeString('hi-IN'));return}
+ if(/date|तारीख|आज कौन/.test(t)){reply('Today is '+new Date().toLocaleDateString(lang));return}
+ if(/weather|मौसम/.test(t)){window.open('https://www.google.com/search?q=weather+near+me','_blank');reply('Opening live weather information.');return}
+ if(/youtube/.test(t)){window.open('https://www.youtube.com/','_blank');reply('Opening YouTube.');return}
+ if(/whatsapp/.test(t)){window.open('https://wa.me/','_blank');reply('Opening WhatsApp.');return}
+ if(/maps|map|नक्शा/.test(t)){window.open('https://www.google.com/maps','_blank');reply('Opening Maps.');return}
+ if(/hello|hi|नमस्ते|हेलो/.test(t)){reply(lang==='en-IN'?'Hello. NEXORA AI is ready.':'नमस्ते। NEXORA AI तैयार है।');return}
+ reply(lang==='en-IN'?'I can handle demo commands for time, date, weather, YouTube, WhatsApp and Maps. AI conversation will be added in the next build.':'मैं अभी समय, तारीख, मौसम, YouTube, WhatsApp और Maps के डेमो कमांड चला सकता हूँ। AI बातचीत अगले चरण में जोड़ी जाएगी।');
+}
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('toast').textContent='Speech recognition is not supported here. Try Chrome and allow microphone access.';return}
+ rec=new SR();rec.lang=lang;rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>{$('orb').classList.add('listening');$('status').textContent='LISTENING…';$('toast').textContent='Listening — speak now.'};rec.onresult=e=>handle(e.results[0][0].transcript);rec.onerror=e=>$('toast').textContent='Voice error: '+e.error+'. Check microphone permission.';rec.onend=()=>{$('orb').classList.remove('listening');if($('status').textContent==='LISTENING…')$('status').textContent='JARVIS STANDBY'};try{rec.start()}catch(e){$('toast').textContent='Please wait a moment and try again.'}}
+$('listen').onclick=listen;$('stop').onclick=()=>{if(rec)rec.stop();speechSynthesis?.cancel();$('status').textContent='JARVIS STANDBY';$('toast').textContent='Voice stopped.'};
+$('speak').onclick=()=>{voiceOn=!voiceOn;$('speak').innerHTML=voiceOn?'<b>🔊</b>Voice':'<b>🔇</b>Muted';if(!voiceOn)speechSynthesis?.cancel()};
+$('lang').onclick=()=>{lang=lang==='en-IN'?'hi-IN':'en-IN';$('language').textContent=lang==='en-IN'?'English':'हिन्दी';$('toast').textContent='Language set to '+$('language').textContent};
+$('send').onclick=()=>{let v=$('text').value.trim();if(v){handle(v);$('text').value=''}};$('text').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+window.addEventListener('online',()=>$('net').textContent='Connected');window.addEventListener('offline',()=>$('net').textContent='Offline');
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "NEXORA AI",
+  "short_name": "NEXORA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070914",
+  "theme_color": "#070914",
+  "icons": []
+}
